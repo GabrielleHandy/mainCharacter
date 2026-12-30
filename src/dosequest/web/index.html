@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>MAINCHAR — You Finally Are</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0c0816;
+        --panel: rgba(20, 15, 36, 0.9);
+        --gold: #f4c96b;
+        --gold-border: rgba(244, 201, 107, 0.45);
+        --gold-soft: rgba(244, 201, 107, 0.14);
+        --mint: #43e8a0;
+        --rose: #ff7ba9;
+        --text: #f7f3eb;
+        --muted: #b1a8c7;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh; display: flex; justify-content: center;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--text);
+        background:
+          radial-gradient(circle at 20% 8%, rgba(244, 201, 107, 0.12), transparent 38%),
+          radial-gradient(circle at 82% 88%, rgba(255, 123, 169, 0.1), transparent 42%),
+          var(--bg);
+        padding: 0.75rem 0.75rem 5.4rem;
+      }
+      .shell { width: min(410px, 100%); display: flex; flex-direction: column; gap: 0.85rem; }
+      .hidden { display: none !important; }
+
+      .page-title {
+        font-family: "Cinzel", serif; font-size: 1.15rem; font-weight: 700;
+        color: var(--gold); text-align: center; letter-spacing: 0.04em;
+        padding: 0.35rem 0 0.15rem;
+      }
+
+      /* SCREEN 1: WATCH (Design 1 Full-Bleed Manhwa + Ornate Double-Gold System Box) */
+      .reel {
+        position: relative; aspect-ratio: 9 / 15.5; border-radius: 24px; overflow: hidden;
+        border: 1.5px solid var(--gold-border);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 28px rgba(244, 201, 107, 0.12);
+        cursor: pointer; background: #140f24;
+      }
+      .scene-bg {
+        position: absolute; inset: -5%; background-size: cover; background-position: center;
+        transition: background 0.5s ease; animation: kenburns 10s ease-in-out infinite alternate;
+      }
+      @keyframes kenburns {
+        from { transform: scale(1) translate(0, 0); }
+        to { transform: scale(1.07) translate(-1%, -1.5%); }
+      }
+      .embers {
+        position: absolute; inset: 0; pointer-events: none;
+        background-image:
+          radial-gradient(2px 2px at 18% 28%, rgba(244, 201, 107, 0.75), transparent),
+          radial-gradient(2px 2px at 74% 62%, rgba(255, 123, 169, 0.55), transparent),
+          radial-gradient(2px 2px at 84% 22%, rgba(244, 201, 107, 0.55), transparent);
+        animation: drift 7s linear infinite;
+      }
+      @keyframes drift { from { transform: translateY(0); } to { transform: translateY(-28px); } }
+      .story-bars { position: absolute; top: 14px; left: 16px; right: 16px; z-index: 4; display: flex; gap: 5px; }
+      .bar { flex: 1; height: 3px; border-radius: 99px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+      .bar.done::after { content: ""; display: block; width: 100%; height: 100%; background: var(--gold); }
+      .ep-pill-wrap {
+        position: absolute; top: 26px; left: 0; right: 0; z-index: 4; display: flex; justify-content: center;
+      }
+      .ep-pill {
+        padding: 0.26rem 0.9rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+        background: rgba(15, 11, 28, 0.78); border: 1px solid var(--gold-border); color: var(--gold);
+        letter-spacing: 0.08em; text-transform: uppercase; backdrop-filter: blur(10px);
+      }
+      .vn-hud {
+        position: absolute; top: 58px; left: 16px; right: 16px; z-index: 4;
+        display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;
+        font-size: 0.65rem; font-weight: 600; color: var(--muted);
+      }
+      .vn-pill {
+        padding: 0.2rem 0.55rem; border-radius: 999px;
+        background: rgba(15, 11, 28, 0.76); border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(8px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62%;
+      }
+      .vn-portrait-tag {
+        padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
+        background: rgba(244, 201, 107, 0.14); border: 1px solid var(--gold-border); color: var(--gold);
+      }
+      .vn-choices {
+        display: flex; flex-direction: column; gap: 0.42rem; margin-top: 0.65rem;
+      }
+      .vn-choice {
+        width: 100%; padding: 0.55rem 0.75rem; border-radius: 10px; cursor: pointer;
+        font-family: inherit; font-size: 0.78rem; font-weight: 600; color: #fff; text-align: left;
+        background: rgba(244, 201, 107, 0.12); border: 1px solid var(--gold-border);
+        transition: 0.15s ease;
+      }
+      .vn-choice:hover { background: rgba(244, 201, 107, 0.24); border-color: var(--gold); }
+      .art-center {
+        position: absolute; inset: 0; z-index: 2;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 2rem; text-align: center; gap: 0.55rem; padding-bottom: 7rem;
+      }
+      .art-icon { font-size: 4.8rem; filter: drop-shadow(0 0 26px rgba(244, 201, 107, 0.45)); }
+      .art-loc { font-family: "Cinzel", serif; font-size: 0.92rem; color: var(--gold); text-shadow: 0 2px 10px #000; }
+
+      /* Ornate Double-Bordered System Box */
+      .system-box {
+        position: absolute; left: 14px; right: 14px; bottom: 16px; z-index: 5;
+        padding: 0.95rem 1.05rem; border-radius: 12px; text-align: center;
+        background: rgba(14, 11, 28, 0.92); backdrop-filter: blur(14px);
+        border: 1.5px solid var(--gold);
+        box-shadow: inset 0 0 0 3px rgba(244, 201, 107, 0.16), 0 12px 30px rgba(0, 0, 0, 0.65);
+      }
+      .speaker { font-family: "Cinzel", serif; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 0.25rem; }
+      .dialogue { font-size: 0.88rem; line-height: 1.48; color: #fff; }
+      .tap-hint { font-size: 0.64rem; color: var(--muted); margin-top: 0.4rem; }
+
+      /* SCREEN 2: MISSIONS & CODE TRIALS (Design 1 Exact Stacked Bars + Gold Code Card) */
+      .watch-card {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        padding: 0.85rem 1rem; border-radius: 14px;
+        background: var(--panel); border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .watch-left { display: flex; align-items: center; gap: 0.75rem; }
+      .watch-ico { font-size: 1.55rem; }
+      .watch-title { font-size: 0.88rem; font-weight: 700; color: #fff; }
+      .watch-metrics { font-size: 0.74rem; color: var(--muted); margin-top: 0.1rem; }
+      .watch-mode { font-size: 0.74rem; font-weight: 700; color: var(--mint); margin-top: 0.15rem; }
+
+      .checkin-bar {
+        width: 100%; display: flex; align-items: center; gap: 0.65rem;
+        padding: 0.82rem 1rem; border-radius: 13px; cursor: pointer;
+        font-family: inherit; font-size: 0.9rem; font-weight: 700; color: #fff; text-align: left;
+        transition: 0.15s ease;
+      }
+      .checkin-bar.med { background: rgba(67, 232, 160, 0.1); border: 1.5px solid rgba(67, 232, 160, 0.65); }
+      .checkin-bar.med.done { background: rgba(67, 232, 160, 0.22); border-color: var(--mint); color: var(--mint); }
+      .checkin-bar.cal { background: rgba(255, 123, 169, 0.1); border: 1.5px solid rgba(255, 123, 169, 0.65); }
+      .checkin-bar.cal.done { background: rgba(255, 123, 169, 0.22); border-color: var(--rose); color: #ffb3cd; }
+
+      .trials-card {
+        padding: 0.95rem; border-radius: 16px;
+        background: var(--panel); border: 1.5px solid var(--gold-border);
+        box-shadow: 0 0 24px rgba(244, 201, 107, 0.14);
+        display: flex; flex-direction: column; gap: 0.7rem;
+      }
+      .trials-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+      .trials-title { font-size: 0.88rem; font-weight: 700; color: var(--gold); }
+      .track-switch { display: inline-flex; gap: 0.2rem; padding: 3px; border-radius: 999px; background: rgba(12, 8, 22, 0.85); border: 1px solid rgba(255,255,255,0.12); }
+      .track-btn {
+        padding: 0.24rem 0.6rem; border-radius: 999px; border: none; background: transparent;
+        color: var(--muted); font-family: inherit; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+      }
+      .track-btn.active { background: var(--gold-soft); color: var(--gold); }
+      .trial-sub { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); }
+      .trial-prompt { font-size: 0.88rem; line-height: 1.45; font-weight: 600; }
+      .trial-code {
+        padding: 0.65rem 0.75rem; border-radius: 10px; background: rgba(9, 7, 18, 0.9);
+        border: 1px solid rgba(244, 201, 107, 0.22); font-family: monospace; font-size: 0.76rem;
+        line-height: 1.45; color: #e8e0ff; white-space: pre-wrap;
+      }
+      .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+      .choice-btn {
+        padding: 0.68rem 0.65rem; border-radius: 11px; text-align: center; cursor: pointer;
+        background: rgba(14, 10, 28, 0.88); border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #fff; font-family: monospace; font-size: 0.76rem; font-weight: 600; transition: 0.12s ease;
+      }
+      .choice-btn:hover { border-color: var(--gold); }
+      .choice-btn.right { border-color: var(--mint); background: rgba(67, 232, 160, 0.18); color: var(--mint); }
+      .choice-btn.wrong { border-color: var(--rose); background: rgba(255, 123, 169, 0.18); color: var(--rose); }
+      .trial-explain { font-size: 0.76rem; line-height: 1.42; color: #dcd4f0; padding: 0.5rem 0.65rem; border-radius: 9px; background: rgba(255,255,255,0.05); }
+
+      /* SCREEN 3: CLOSET & SAVINGS VAULT (Design 1 Exact Portrait + Radial Ring + 2x2 Cards) */
+      .vault-top { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 0.7rem; align-items: stretch; }
+      .avatar-stage {
+        border-radius: 14px; background: radial-gradient(circle at 50% 35%, rgba(244,201,107,0.16), rgba(14,10,28,0.92));
+        border: 1px solid var(--gold-border); padding: 0.65rem;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.35rem;
+      }
+      .avatar-badge { font-size: 0.68rem; color: var(--gold); font-weight: 700; }
+      .ring-card {
+        border-radius: 14px; background: var(--panel); border: 1.5px solid var(--gold-border);
+        padding: 0.75rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem;
+      }
+      .ring-title { font-size: 0.78rem; font-weight: 700; color: var(--gold); }
+      .ring-wrap { position: relative; width: 108px; height: 108px; display: grid; place-items: center; }
+      .ring-center { position: absolute; text-align: center; }
+      .ring-amt { font-size: 1.05rem; font-weight: 800; color: var(--mint); }
+      .ring-goal { font-size: 0.66rem; color: var(--muted); }
+
+      .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+      .shop-card {
+        padding: 0.8rem 0.6rem; border-radius: 14px; text-align: center;
+        background: var(--panel); border: 1px solid var(--gold-border);
+        display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+      }
+      .shop-ico { font-size: 2rem; }
+      .shop-price { font-size: 0.82rem; font-weight: 800; color: #fff; }
+      .shop-name { font-size: 0.74rem; color: var(--muted); }
+      .pays-you {
+        width: 100%; margin-top: 0.25rem; padding: 0.32rem 0.5rem; border-radius: 999px; cursor: pointer;
+        border: 1px solid rgba(67, 232, 160, 0.55); background: rgba(67, 232, 160, 0.14);
+        color: var(--mint); font-family: inherit; font-size: 0.7rem; font-weight: 700;
+      }
+      .pays-you:hover { background: rgba(67, 232, 160, 0.24); }
+      .toast { text-align: center; font-size: 0.76rem; color: var(--mint); min-height: 1rem; }
+
+      /* SCREEN 4: CHARACTER CREATOR */
+      .creator-card {
+        padding: 0.95rem; border-radius: 16px; background: var(--panel); border: 1px solid var(--gold-border);
+        display: flex; flex-direction: column; gap: 0.7rem;
+      }
+      .field-label { font-size: 0.7rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; }
+      .name-input {
+        width: 100%; padding: 0.55rem 0.75rem; border-radius: 10px;
+        background: rgba(12, 8, 22, 0.85); border: 1px solid var(--gold-border);
+        color: #fff; font-family: inherit; font-size: 0.86rem;
+      }
+      .pill-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      .opt-pill {
+        padding: 0.36rem 0.72rem; border-radius: 999px; cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(12, 8, 22, 0.75);
+        color: var(--muted); font-family: inherit; font-size: 0.74rem; font-weight: 600;
+      }
+      .opt-pill.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+      .save-btn {
+        padding: 0.65rem; border-radius: 12px; border: 1px solid var(--gold);
+        background: linear-gradient(90deg, rgba(244,201,107,0.24), rgba(255,123,169,0.2));
+        color: #fff; font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      }
+
+      /* 4-Tab Bottom Dock */
+      .bottom-dock {
+        position: fixed; bottom: 0.65rem; left: 50%; transform: translateX(-50%);
+        width: min(410px, calc(100% - 1.5rem)); z-index: 20;
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem;
+        padding: 0.32rem; border-radius: 16px;
+        background: rgba(16, 11, 30, 0.92); backdrop-filter: blur(18px);
+        border: 1px solid var(--gold-border); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      }
+      .dock-btn {
+        padding: 0.45rem 0.2rem; border-radius: 11px; border: none; background: transparent;
+        color: var(--muted); font-family: inherit; font-size: 0.68rem; font-weight: 700; cursor: pointer;
+      }
+      .dock-btn.active { background: var(--gold-soft); color: var(--gold); }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <!-- TAB 1: WATCH -->
+      <section id="paneWatch">
+        <div class="reel" id="reel">
+          <div class="scene-bg" id="sceneBg"></div>
+          <div class="embers"></div>
+          <div class="story-bars" id="bars"></div>
+          <div class="ep-pill-wrap"><span class="ep-pill" id="epChip">EP 1 · STEALTH</span></div>
+          <div class="vn-hud">
+            <span class="vn-pill" id="vnOutfit">👗 Midnight Indigo Gown</span>
+            <span class="vn-pill" id="vnRoute">🔥 0 · 🧊 0</span>
+          </div>
+          <div class="art-center">
+            <div class="art-icon" id="artIcon">🌙</div>
+            <div class="vn-portrait-tag hidden" id="vnExpr"></div>
+            <div class="art-loc" id="artLoc"></div>
+          </div>
+          <div class="system-box">
+            <div class="speaker" id="speaker">SYSTEM:</div>
+            <div class="dialogue" id="dialogue"></div>
+            <div class="vn-choices hidden" id="vnChoices"></div>
+            <div class="tap-hint" id="tapHint">Tap to continue →</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MISSIONS & CODE TRIALS -->
+      <section id="paneMissions" class="hidden" style="display:flex;flex-direction:column;gap:0.75rem">
+        <h1 class="page-title">Missions &amp; Code Trials</h1>
+
+        <div class="watch-card">
+          <div class="watch-left">
+            <span class="watch-ico">⌚</span>
+            <div>
+              <div class="watch-title">Amazfit Watch</div>
+              <div class="watch-metrics" id="watchSummary">5.4h Sleep · 7,420 Steps</div>
+              <div class="watch-mode" id="modeBadge">→ Stealth Mode</div>
+            </div>
+          </div>
+          <span style="color:var(--muted)">›</span>
+        </div>
+
+        <button class="checkin-bar med" id="medBtn">✓ Soul-Anchor Meds</button>
+        <button class="checkin-bar cal" id="calBtn">💪 Calisthenics</button>
+
+        <div class="trials-card">
+          <div class="trials-head">
+            <span class="trials-title" id="trialsHeader">⚔️ Skill Trials (+15 pts)</span>
+            <div class="track-switch">
+              <button class="track-btn active" data-track="leetcode">💻 Code</button>
+              <button class="track-btn" data-track="mandarin">🏮 中文</button>
+            </div>
+          </div>
+          <div class="trial-sub">
+            <span id="trialTopic">HASH MAP PATTERN</span>
+            <span id="trialPts">0 pts · 🔥 0</span>
+          </div>
+          <div class="trial-prompt" id="trialPrompt">Loading trial...</div>
+          <pre class="trial-code hidden" id="trialCode"></pre>
+          <div class="choice-grid" id="trialChoices"></div>
+          <div class="trial-explain hidden" id="trialExplain"></div>
+          <button class="save-btn hidden" id="nextTrialBtn">Next Trial →</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: CLOSET & SAVINGS VAULT -->
+      <section id="paneVault" class="hidden" style="display:flex;flex-direction:column;gap:0.75rem">
+        <h1 class="page-title">Closet &amp; Savings Vault</h1>
+        <div class="vault-top">
+          <div class="avatar-stage">
+            <div style="font-size:3.2rem" id="closetAvatar">🧝🏾‍♀️</div>
+            <strong style="font-size:0.78rem;color:#fff" id="closetName">Lady Gabrielle</strong>
+            <span class="avatar-badge" id="outfitBadge">Midnight Indigo Gown</span>
+          </div>
+          <div class="ring-card">
+            <div class="ring-title">Savings Vault</div>
+            <div class="ring-wrap">
+              <svg width="108" height="108" viewBox="0 0 108 108">
+                <circle cx="54" cy="54" r="44" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="9" />
+                <circle id="vaultArc" cx="54" cy="54" r="44" fill="none" stroke="url(#vaultGrad)" stroke-width="9"
+                  stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46" transform="rotate(-90 54 54)" />
+                <defs>
+                  <linearGradient id="vaultGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f4c96b" />
+                    <stop offset="100%" stop-color="#43e8a0" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="ring-center">
+                <div class="ring-amt" id="vaultBig">$0.00</div>
+                <div class="ring-goal">/ $60</div>
+              </div>
+            </div>
+            <div style="font-size:0.68rem;color:var(--muted)">Saved!</div>
+          </div>
+        </div>
+        <div class="shop-grid" id="shopGrid"></div>
+        <div class="toast" id="toast"></div>
+      </section>
+
+      <!-- TAB 4: CHARACTER CREATOR -->
+      <section id="paneCreator" class="hidden" style="display:flex;flex-direction:column;gap:0.75rem">
+        <h1 class="page-title">Character Creator</h1>
+        <div class="creator-card">
+          <div class="avatar-stage" style="padding:1rem">
+            <div style="font-size:3.6rem">🧝🏾‍♀️</div>
+            <strong style="font-size:0.95rem;color:var(--gold)" id="previewTitle">Lady Gabrielle</strong>
+            <span style="font-size:0.74rem;color:var(--muted)" id="previewMeta">Curly Crown · Midnight Gold · Pragmatic Strategist</span>
+          </div>
+
+          <div>
+            <div class="field-label">Character Name</div>
+            <input class="name-input" id="charNameInput" value="Lady Gabrielle" />
+          </div>
+
+          <div>
+            <div class="field-label">Hairstyle</div>
+            <div class="pill-row" id="hairPills">
+              <button class="opt-pill active" data-val="Curly Crown">Curly Crown</button>
+              <button class="opt-pill" data-val="Braided Updo">Braided Updo</button>
+              <button class="opt-pill" data-val="Sleek Bob">Sleek Bob</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label">Court Aura</div>
+            <div class="pill-row" id="auraPills">
+              <button class="opt-pill active" data-val="Midnight Gold">Midnight Gold</button>
+              <button class="opt-pill" data-val="Rose Obsidian">Rose Obsidian</button>
+              <button class="opt-pill" data-val="Emerald Court">Emerald Court</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label">Role / Trope</div>
+            <div class="pill-row" id="archPills">
+              <button class="opt-pill active" data-val="Pragmatic Strategist">Pragmatic Strategist</button>
+              <button class="opt-pill" data-val="Secret Swordmaster">Secret Swordmaster</button>
+              <button class="opt-pill" data-val="Alchemist Spy">Alchemist Spy</button>
+            </div>
+          </div>
+
+          <button class="save-btn" id="saveCharBtn">Save Character Sheet ✦</button>
+          <div class="toast" id="charToast"></div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="bottom-dock">
+      <button class="dock-btn active" data-tab="Watch">📖 Story</button>
+      <button class="dock-btn" data-tab="Missions">⚔️ Missions</button>
+      <button class="dock-btn" data-tab="Vault">✨ Vault</button>
+      <button class="dock-btn" data-tab="Creator">🧬 Hero</button>
+    </nav>
+
+    <script>
+      const BACKDROPS = [
+        "radial-gradient(circle at 30% 25%, #3d2466, #130b24 70%)",
+        "radial-gradient(circle at 70% 40%, #4d2f45, #140b1d 72%)",
+        "linear-gradient(180deg, rgba(12,8,22,0.18), rgba(12,8,22,0.72)), url('/assets/ep1_panel3.jpg')",
+        "radial-gradient(circle at 50% 50%, #592647, #12081c 75%)",
+      ];
+      const ICONS = ["🌙", "🧝🏾‍♀️", "", "✨"];
+      const EXPRS = ["SYSTEM ALERT", "LOCKED IN", "CAPTAIN VANCE · SMIRK", "CLIFFHANGER"];
+      const BANTER_CHOICES = [
+        {
+          label: "🔥 \"If I wanted your attention, Captain, I wouldn't be sneaking.\"",
+          tone: "fierce",
+          reply: "Vance's eyes narrow—then a slow smirk breaks through. \"Careful, recruit. Keep talking like that and I'll assign you to my personal squad.\""
+        },
+        {
+          label: "🧊 \"Midnight air helps me study. Unless breathing breaks curfew too?\"",
+          tone: "composed",
+          reply: "Vance lets out a quiet laugh, stepping aside just an inch. \"Sharp tongue for someone flagged as fragile. Don't make me regret letting you pass.\""
+        }
+      ];
+      let state = null, panelIdx = 0, currentTrack = "leetcode", currentTrial = null, trialLocked = false, trialStreak = 0;
+      let fiercePts = 0, composedPts = 0, banterPicked = null;
+
+      function switchTab(name) {
+        ["Watch", "Missions", "Vault", "Creator"].forEach((t) => {
+          document.getElementById(`pane${t}`).classList.toggle("hidden", t !== name);
+        });
+        document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+        if (name === "Missions" && !currentTrial) loadTrial();
+      }
+
+      function renderPanel() {
+        const ep = state.episode;
+        const total = ep.scenes.length + 1;
+        const isCliff = panelIdx >= ep.scenes.length;
+
+        document.getElementById("bars").innerHTML = Array.from({ length: total }, (_, i) =>
+          `<div class="bar ${i <= panelIdx ? "done" : ""}"></div>`
+        ).join("");
+        document.getElementById("sceneBg").style.background = BACKDROPS[panelIdx % BACKDROPS.length];
+        document.getElementById("epChip").textContent = `EP ${ep.episode_num} · ${ep.mode.toUpperCase()}`;
+        document.getElementById("vnOutfit").textContent = `👗 ${state.character?.name || "Hero"} · ${state.equipped_outfit}`;
+        document.getElementById("vnRoute").textContent = `🔥 ${fiercePts} · 🧊 ${composedPts}`;
+        document.getElementById("watchSummary").textContent = `${state.metrics.sleep_hours}h Sleep · ${state.metrics.steps.toLocaleString()} Steps`;
+        document.getElementById("modeBadge").textContent = `→ ${state.readiness_mode === "stealth" ? "Stealth Mode" : "Action Mode"}`;
+
+        const choicesEl = document.getElementById("vnChoices");
+        const exprEl = document.getElementById("vnExpr");
+        choicesEl.classList.add("hidden");
+        choicesEl.innerHTML = "";
+
+        if (isCliff) {
+          document.getElementById("artIcon").textContent = ICONS[3];
+          exprEl.textContent = EXPRS[3];
+          exprEl.classList.remove("hidden");
+          document.getElementById("artLoc").textContent = "TO BE CONTINUED...";
+          document.getElementById("speaker").textContent = "CLIFFHANGER:";
+          document.getElementById("dialogue").textContent = ep.cliffhanger;
+          document.getElementById("tapHint").textContent = "Tap to replay Ep 1 ↻";
+          banterPicked = null;
+        } else {
+          const s = ep.scenes[panelIdx];
+          document.getElementById("artIcon").textContent = ICONS[panelIdx % ICONS.length];
+          exprEl.textContent = EXPRS[panelIdx % EXPRS.length];
+          exprEl.classList.remove("hidden");
+          document.getElementById("artLoc").textContent = s.location;
+          document.getElementById("speaker").textContent = `${s.speaker === "YOU" ? (state.character?.name || "YOU").toUpperCase() : s.speaker}:`;
+
+          if (panelIdx === 2 && !banterPicked) {
+            document.getElementById("dialogue").textContent = s.dialogue;
+            choicesEl.classList.remove("hidden");
+            choicesEl.innerHTML = BANTER_CHOICES.map((ch, idx) =>
+              `<button class="vn-choice" data-idx="${idx}">${ch.label}</button>`
+            ).join("");
+            choicesEl.querySelectorAll(".vn-choice").forEach((btn) => {
+              btn.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                const picked = BANTER_CHOICES[Number(btn.dataset.idx)];
+                if (picked.tone === "fierce") fiercePts += 1;
+                else composedPts += 1;
+                banterPicked = picked.reply;
+                renderPanel();
+              });
+            });
+            document.getElementById("tapHint").textContent = "Pick a banter reply ↑";
+          } else if (panelIdx === 2 && banterPicked) {
+            document.getElementById("dialogue").textContent = banterPicked;
+            document.getElementById("tapHint").textContent = `${panelIdx + 1}/${ep.scenes.length} · Tap →`;
+          } else {
+            document.getElementById("dialogue").textContent = s.dialogue;
+            document.getElementById("tapHint").textContent = `${panelIdx + 1}/${ep.scenes.length} · Tap →`;
+          }
+        }
+      }
+
+      function renderVault() {
+        document.getElementById("vaultBig").textContent = `$${state.vault_total.toFixed(2)}`;
+        document.getElementById("closetName").textContent = state.character?.name || "Lady Gabrielle";
+        document.getElementById("outfitBadge").textContent = state.equipped_outfit;
+        const pct = Math.min(1, state.vault_total / (state.vault_goal || 60));
+        document.getElementById("vaultArc").style.strokeDashoffset = (276.46 * (1 - pct)).toFixed(2);
+
+        document.getElementById("shopGrid").innerHTML = state.shop.map((item) => {
+          const owned = state.owned.includes(item.id);
+          return `<div class="shop-card">
+            <div class="shop-ico">${item.icon}</div>
+            <div class="shop-price">$${item.price.toFixed(2)}</div>
+            <div class="shop-name">${item.name}</div>
+            <button class="pays-you" data-id="${item.id}">${owned ? "✓ Equipped" : "→ Pays YOU"}</button>
+          </div>`;
+        }).join("");
+        document.querySelectorAll(".pays-you").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const res = await fetch("/api/vault/buy", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ item_id: btn.dataset.id }),
+            }).then((r) => r.json());
+            if (res.ok) {
+              state.vault_total = res.vault_total;
+              state.owned = res.owned;
+              state.equipped_outfit = res.equipped_outfit;
+              document.getElementById("toast").textContent = `Saved $${res.item.price.toFixed(2)} to your Vault for ${res.item.name}!`;
+              renderVault();
+              renderPanel();
+            }
+          });
+        });
+      }
+
+      function setupCreator() {
+        const c = state.character;
+        document.getElementById("charNameInput").value = c.name;
+        const syncPreview = () => {
+          document.getElementById("previewTitle").textContent = document.getElementById("charNameInput").value || "Lady Gabrielle";
+          document.getElementById("previewMeta").textContent = `${c.hair} · ${c.aura} · ${c.archetype}`;
+        };
+        const bindPills = (id, key) => {
+          document.querySelectorAll(`#${id} .opt-pill`).forEach((b) => {
+            b.classList.toggle("active", b.dataset.val === c[key]);
+            b.addEventListener("click", () => {
+              c[key] = b.dataset.val;
+              document.querySelectorAll(`#${id} .opt-pill`).forEach((x) => x.classList.toggle("active", x === b));
+              syncPreview();
+            });
+          });
+        };
+        bindPills("hairPills", "hair");
+        bindPills("auraPills", "aura");
+        bindPills("archPills", "archetype");
+        document.getElementById("charNameInput").addEventListener("input", syncPreview);
+        document.getElementById("saveCharBtn").addEventListener("click", async () => {
+          c.name = document.getElementById("charNameInput").value;
+          const res = await fetch("/api/character", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(c),
+          }).then((r) => r.json());
+          if (res.ok) {
+            state.character = res.character;
+            document.getElementById("charToast").textContent = `Saved ${res.character.name} to Season 1!`;
+            renderVault();
+            renderPanel();
+          }
+        });
+        syncPreview();
+      }
+
+      async function loadTrial(excludeId = null) {
+        trialLocked = false;
+        const qs = new URLSearchParams({ track: currentTrack });
+        if (excludeId) qs.set("exclude", excludeId);
+        const data = await fetch(`/api/trials/next?${qs}`).then((r) => r.json());
+        currentTrial = data.question;
+        document.getElementById("trialPts").textContent = `${data.guild_points} pts · 🔥 ${trialStreak}`;
+        document.getElementById("trialTopic").textContent = `${currentTrial.topic.replace("_", " ")} · ${currentTrial.mode.replace("_", " ")}`;
+        document.getElementById("trialPrompt").textContent = currentTrial.prompt;
+        const codeEl = document.getElementById("trialCode");
+        if (currentTrial.code) { codeEl.textContent = currentTrial.code; codeEl.classList.remove("hidden"); }
+        else { codeEl.classList.add("hidden"); }
+        document.getElementById("trialExplain").classList.add("hidden");
+        document.getElementById("nextTrialBtn").classList.add("hidden");
+        document.getElementById("trialChoices").innerHTML = currentTrial.choices.map((c, idx) =>
+          `<button class="choice-btn" data-idx="${idx}">${c}</button>`
+        ).join("");
+        document.querySelectorAll(".choice-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (trialLocked) return;
+            trialLocked = true;
+            const picked = Number(btn.dataset.idx);
+            const res = await fetch("/api/trials/answer", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ question_id: currentTrial.id, choice_idx: picked }),
+            }).then((r) => r.json());
+            document.querySelectorAll(".choice-btn").forEach((b, i) => {
+              if (i === res.answer_idx) b.classList.add("right");
+              else if (i === picked && !res.correct) b.classList.add("wrong");
+            });
+            trialStreak = res.correct ? trialStreak + 1 : 0;
+            document.getElementById("trialPts").textContent = `${res.total_points} pts · 🔥 ${trialStreak}`;
+            const expEl = document.getElementById("trialExplain");
+            expEl.textContent = `${res.correct ? `+${res.earned} pts! ` : "Not quite — "}${res.explanation}`;
+            expEl.classList.remove("hidden");
+            document.getElementById("nextTrialBtn").classList.remove("hidden");
+          });
+        });
+      }
+
+      document.querySelectorAll(".dock-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+      document.querySelectorAll(".track-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          currentTrack = b.dataset.track;
+          document.querySelectorAll(".track-btn").forEach((t) => t.classList.toggle("active", t === b));
+          loadTrial();
+        });
+      });
+      document.getElementById("reel").addEventListener("click", () => {
+        panelIdx = (panelIdx + 1) % (state.episode.scenes.length + 1);
+        renderPanel();
+      });
+      document.getElementById("nextTrialBtn").addEventListener("click", () => loadTrial(currentTrial?.id));
+      document.getElementById("medBtn").addEventListener("click", (e) => {
+        e.currentTarget.classList.toggle("done");
+        e.currentTarget.textContent = e.currentTarget.classList.contains("done") ? "✓ Soul-Anchor Meds (Logged!)" : "✓ Soul-Anchor Meds";
+      });
+      document.getElementById("calBtn").addEventListener("click", (e) => {
+        e.currentTarget.classList.toggle("done");
+        e.currentTarget.textContent = e.currentTarget.classList.contains("done") ? "✓ Calisthenics (Logged!)" : "💪 Calisthenics";
+      });
+
+      fetch("/api/state").then((r) => r.json()).then((data) => {
+        state = data;
+        renderPanel();
+        renderVault();
+        setupCreator();
+      });
+    </script>
+  </body>
+</html>
